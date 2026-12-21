@@ -109,3 +109,23 @@ Its newest log, 2026-12-10__22-20-26.log, records the VS Code edits and git add/
 No root-path keylog matched this commit; start the promoted keylogger/Windows copy to populate that folder.
 
 ---
+
+## [4ddc42d] - 2026-12-21 16:00:00 IST
+
+- **Progression**: `5afbe35` --> `eab24a5` --> `4ddc42d`
+- **Old Commit Hash**: `eab24a5`
+- **New Commit Hash**: `4ddc42d`
+- **Timestamp (IST)**: `2026-12-21 16:00:00 IST`
+- **Commit Message**: `fix: show complaint submission in prepare and support`
+
+### Progression Summary
+Made complaint submission a prominent card in the Prepare hub.
+Added a visible complaint submission card to the Support hub.
+Rebuilt the APK with the complaint navigation fix.
+
+### Keylogger Report
+No keylogger `.log` file was confirmed for this navigation update.
+The keylogger check remains unavailable under the current PowerShell script-signing policy.
+No keylogger source or binary changes were included.
+
+---
