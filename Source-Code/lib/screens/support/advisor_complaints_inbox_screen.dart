@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/storage/complaint_service.dart';
@@ -27,14 +28,38 @@ class _AdvisorComplaintsInboxScreenState
   }
 
   Future<void> _signIn() async {
-    if (_emailCtrl.text.trim().isEmpty || _passwordCtrl.text.isEmpty) return;
+    final email = _emailCtrl.text.trim();
+    if (email.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter the advisor email first.')),
+      );
+      return;
+    }
+    if (_passwordCtrl.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter the advisor password.')),
+      );
+      return;
+    }
     setState(() => _signingIn = true);
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(
-        email: _emailCtrl.text.trim(),
+        email: email,
         password: _passwordCtrl.text,
       );
       if (mounted) setState(() {});
+    } on FirebaseAuthException catch (error) {
+      if (mounted) {
+        final message = switch (error.code) {
+          'invalid-credential' => 'Email or password is incorrect. If this advisor has not been created yet, tap Create Advisor Account.',
+          'invalid-email' => 'Enter a valid advisor email address.',
+          'too-many-requests' =>
+            'Too many sign-in attempts. Wait briefly and try again.',
+          _ => 'Advisor sign-in failed: ${error.message ?? error.code}',
+        };
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(message)));
+      }
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -47,14 +72,50 @@ class _AdvisorComplaintsInboxScreenState
   }
 
   Future<void> _createAccount() async {
-    if (_emailCtrl.text.trim().isEmpty || _passwordCtrl.text.length < 6) return;
+    final email = _emailCtrl.text.trim();
+    if (email.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter an advisor email first.')),
+      );
+      return;
+    }
+    if (_passwordCtrl.text.length < 6) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Advisor password must be at least 6 characters.'),
+        ),
+      );
+      return;
+    }
     setState(() => _creatingAccount = true);
     try {
       await FirebaseAuth.instance.createUserWithEmailAndPassword(
-        email: _emailCtrl.text.trim(),
+        email: email,
         password: _passwordCtrl.text,
       );
-      if (mounted) setState(() {});
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Advisor account created. Complaint Inbox opened.'),
+          ),
+        );
+        setState(() {});
+      }
+    } on FirebaseAuthException catch (error) {
+      if (mounted) {
+        final message = switch (error.code) {
+          'email-already-in-use' => 'This email is already an advisor account. Enter the password and tap Sign In.',
+          'invalid-email' => 'Enter a valid advisor email address.',
+          'weak-password' =>
+            'Use a stronger password with at least 6 characters.',
+          'operation-not-allowed' =>
+            'Email/password sign-in is not enabled in Firebase Authentication.',
+          _ =>
+            'Advisor account creation failed: ${error.message ?? error.code}',
+        };
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(message)));
+      }
     } catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -126,6 +187,18 @@ class _AdvisorComplaintsInboxScreenState
               if (mounted) setState(() {});
             },
             icon: const Icon(Icons.logout_rounded),
+          ),
+          IconButton(
+            tooltip: 'Copy Advisor UID',
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: firebaseUser.uid));
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Advisor UID copied.')),
+                );
+              }
+            },
+            icon: const Icon(Icons.copy_rounded),
           ),
         ],
       ),
