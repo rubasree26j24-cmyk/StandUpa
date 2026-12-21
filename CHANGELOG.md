@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5c8e155] - 2026-12-21 12:00:00 IST
+
+- **Progression**: `46de61a` --> `32415a1` --> `5c8e155`
+- **Old Commit Hash**: `32415a1`
+- **New Commit Hash**: `5c8e155`
+- **Timestamp (IST)**: `2026-12-21 12:00:00 IST`
+- **Commit Message**: `feat: add class advisor complaint support`
+
+### Progression Summary
+Added class-advisor name and contact fields to the local student profile.
+Added a complaint-to-class-advisor format to the reporting preparation guide.
+Personalized copied complaint templates with the student's name, class, and advisor details.
+Rebuilt and updated the release APK and app bundle.
+
+### Keylogger Report
+No keylogger `.log` file was generated or confirmed for this feature checkpoint.
+The keylogger check remains unavailable under the current PowerShell script-signing policy.
+No keylogger source or binary changes were included in this commit.
+
+---
+
 ## [46de61a] - 2026-12-21 11:08:26 IST
 
 - **Progression**: `46de61a`
