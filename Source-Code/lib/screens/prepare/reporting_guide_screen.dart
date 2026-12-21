@@ -1,10 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../data/reporting_guide_data.dart';
+import '../../providers/app_state.dart';
 
 class ReportingGuideScreen extends StatelessWidget {
-  const ReportingGuideScreen({super.key});
+  final AppState appState;
+
+  const ReportingGuideScreen({super.key, required this.appState});
 
   @override
   Widget build(BuildContext context) {
@@ -125,6 +129,7 @@ class ReportingGuideScreen extends StatelessWidget {
               itemCount: sampleReportTemplates.length,
               itemBuilder: (context, index) {
                 final tpl = sampleReportTemplates[index];
+                final personalizedBody = _personalizeTemplate(tpl.body.trim());
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 14),
                   child: Card(
@@ -157,7 +162,7 @@ class ReportingGuideScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: SelectableText(
-                              tpl.body.trim(),
+                              personalizedBody,
                               style: theme.textTheme.bodySmall?.copyWith(
                                 height: 1.45,
                               ),
@@ -169,7 +174,7 @@ class ReportingGuideScreen extends StatelessWidget {
                             child: OutlinedButton.icon(
                               onPressed: () async {
                                 await Clipboard.setData(
-                                  ClipboardData(text: tpl.body.trim()),
+                                  ClipboardData(text: personalizedBody),
                                 );
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
@@ -197,5 +202,24 @@ class ReportingGuideScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _personalizeTemplate(String body) {
+    final user = appState.currentUser;
+    if (user == null) return body;
+    return body
+        .replaceAll('[Student Name]', user.displayName)
+        .replaceAll(
+          '[Class/Section]',
+          user.gradeOrSchoolNote.isEmpty
+              ? '[Class/Section]'
+              : user.gradeOrSchoolNote,
+        )
+        .replaceAll(
+          '[Class Advisor Name]',
+          user.classAdvisorName.isEmpty
+              ? '[Class Advisor Name]'
+              : user.classAdvisorName,
+        );
   }
 }

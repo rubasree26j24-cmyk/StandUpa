@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../providers/app_state.dart';
 import '../../widgets/module_card.dart';
@@ -38,21 +39,19 @@ class PrepareHubScreen extends StatelessWidget {
               const SizedBox(height: 16),
               ModuleCard(
                 title: 'Reporting Preparation Guide',
-                subtitle:
-                    '8 step-by-step preparation instructions plus copyable sample report formats.',
+                subtitle: '8 step-by-step preparation instructions plus copyable sample report formats.',
                 icon: Icons.menu_book_rounded,
                 color: AppTheme.primaryBlue,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => const ReportingGuideScreen(),
+                    builder: (_) => ReportingGuideScreen(appState: appState),
                   ),
                 ),
               ),
               const SizedBox(height: 12),
               ModuleCard(
                 title: 'Incident Documentation',
-                subtitle:
-                    'Create, edit, view, and delete private records with dates, witnesses & evidence.',
+                subtitle: 'Create, edit, view, and delete private records with dates, witnesses & evidence.',
                 icon: Icons.note_alt_rounded,
                 color: AppTheme.primaryPurple,
                 badgeText: '${appState.incidents.length} saved',
@@ -65,8 +64,7 @@ class PrepareHubScreen extends StatelessWidget {
               const SizedBox(height: 12),
               ModuleCard(
                 title: 'Interactive Preparation Checklist',
-                subtitle:
-                    'Guided questions, readiness tasks, progress tracking & next-step tips.',
+                subtitle: 'Guided questions, readiness tasks, progress tracking & next-step tips.',
                 icon: Icons.checklist_rounded,
                 color: AppTheme.successGreen,
                 badgeText:

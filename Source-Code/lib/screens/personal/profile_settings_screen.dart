@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/validators.dart';
@@ -17,6 +18,10 @@ class ProfileSettingsScreen extends StatelessWidget {
     final formKey = GlobalKey<FormState>();
     final nameCtrl = TextEditingController(text: user.displayName);
     final schoolCtrl = TextEditingController(text: user.gradeOrSchoolNote);
+    final advisorNameCtrl = TextEditingController(text: user.classAdvisorName);
+    final advisorContactCtrl = TextEditingController(
+      text: user.classAdvisorContact,
+    );
     String role = AppConstants.userRoles.contains(user.role)
         ? user.role
         : AppConstants.userRoles.first;
@@ -58,6 +63,23 @@ class ProfileSettingsScreen extends StatelessWidget {
                       labelText: 'Class / Grade (Optional)',
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: advisorNameCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Class Advisor Name (Optional)',
+                      hintText: 'e.g., Ms. Nair',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: advisorContactCtrl,
+                    keyboardType: TextInputType.text,
+                    decoration: const InputDecoration(
+                      labelText: 'Class Advisor Contact (Optional)',
+                      hintText: 'Email or phone number',
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -85,6 +107,8 @@ class ProfileSettingsScreen extends StatelessWidget {
         displayName: nameCtrl.text,
         role: role,
         gradeOrSchoolNote: schoolCtrl.text,
+        classAdvisorName: advisorNameCtrl.text,
+        classAdvisorContact: advisorContactCtrl.text,
       );
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -98,6 +122,8 @@ class ProfileSettingsScreen extends StatelessWidget {
 
     nameCtrl.dispose();
     schoolCtrl.dispose();
+    advisorNameCtrl.dispose();
+    advisorContactCtrl.dispose();
   }
 
   Future<void> _togglePin(BuildContext context, bool enable) async {
@@ -200,8 +226,9 @@ class ProfileSettingsScreen extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         radius: 28,
-                        backgroundColor:
-                            AppTheme.primaryBlue.withValues(alpha: 0.14),
+                        backgroundColor: AppTheme.primaryBlue.withValues(
+                          alpha: 0.14,
+                        ),
                         child: Text(
                           user.displayName.isEmpty
                               ? 'S'
@@ -237,6 +264,11 @@ class ProfileSettingsScreen extends StatelessWidget {
                             if (user.gradeOrSchoolNote.isNotEmpty)
                               Text(
                                 user.gradeOrSchoolNote,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            if (user.classAdvisorName.isNotEmpty)
+                              Text(
+                                'Class Advisor: ${user.classAdvisorName}',
                                 style: theme.textTheme.bodySmall,
                               ),
                           ],
@@ -290,7 +322,10 @@ class ProfileSettingsScreen extends StatelessWidget {
                         value: user.themePreference,
                         underline: const SizedBox.shrink(),
                         items: const [
-                          DropdownMenuItem(value: 'light', child: Text('Light')),
+                          DropdownMenuItem(
+                            value: 'light',
+                            child: Text('Light'),
+                          ),
                           DropdownMenuItem(value: 'dark', child: Text('Dark')),
                           DropdownMenuItem(
                             value: 'system',
@@ -341,7 +376,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                         context,
                         'About StandUpa',
                         '${AppConstants.appTagline}\n\n'
-                        'StandUpa is an educational legal-awareness application built to help students, parents, and educators recognize school bullying, understand rights and Indian child-protection references, document incidents privately, and prepare calm, factual reports.',
+                            'StandUpa is an educational legal-awareness application built to help students, parents, and educators recognize school bullying, understand rights and Indian child-protection references, document incidents privately, and prepare calm, factual reports.',
                       ),
                     ),
                     const Divider(height: 1),
@@ -355,9 +390,9 @@ class ProfileSettingsScreen extends StatelessWidget {
                         context,
                         'Terms & Privacy Policy',
                         '${AppConstants.privacyNotice}\n\n'
-                        '${AppConstants.educationalDisclaimer}\n\n'
-                        '• You control all data entered into StandUpa and may edit or delete it at any time.\n'
-                        '• StandUpa never transmits records to schools, servers, or external parties automatically.',
+                            '${AppConstants.educationalDisclaimer}\n\n'
+                            '• You control all data entered into StandUpa and may edit or delete it at any time.\n'
+                            '• StandUpa never transmits records to schools, servers, or external parties automatically.',
                       ),
                     ),
                   ],

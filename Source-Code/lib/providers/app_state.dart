@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../data/reporting_guide_data.dart';
 import '../../models/checklist_item.dart';
 import '../../models/incident_record.dart';
@@ -10,7 +11,7 @@ class AppState extends ChangeNotifier {
   final LocalStorageService _storage;
 
   AppState({LocalStorageService? storage})
-      : _storage = storage ?? LocalStorageService();
+    : _storage = storage ?? LocalStorageService();
 
   bool _isInitialized = false;
   bool _isLoading = false;
@@ -56,9 +57,8 @@ class AppState extends ChangeNotifier {
   List<ChecklistItem> get checklistItems {
     return defaultChecklistItems
         .map(
-          (item) => item.copyWith(
-            isCompleted: _checklistStatus[item.id] ?? false,
-          ),
+          (item) =>
+              item.copyWith(isCompleted: _checklistStatus[item.id] ?? false),
         )
         .toList();
   }
@@ -110,10 +110,14 @@ class AppState extends ChangeNotifier {
     _checklistStatus = await _storage.getChecklistStatus(userId);
     _notes = await _storage.getPersonalNotes(userId);
     _bookmarkedIds = await _storage.getStringSet(userId, 'bookmarks');
-    _completedScenarioIds =
-        await _storage.getStringSet(userId, 'completed_scenarios');
-    _completedAwarenessIds =
-        await _storage.getStringSet(userId, 'completed_awareness');
+    _completedScenarioIds = await _storage.getStringSet(
+      userId,
+      'completed_scenarios',
+    );
+    _completedAwarenessIds = await _storage.getStringSet(
+      userId,
+      'completed_awareness',
+    );
     _lastQuizScore = await _storage.getLastQuizScore(userId);
   }
 
@@ -179,6 +183,8 @@ class AppState extends ChangeNotifier {
     required String displayName,
     required String role,
     required String gradeOrSchoolNote,
+    String classAdvisorName = '',
+    String classAdvisorContact = '',
   }) async {
     final user = _currentUser;
     if (user == null) return;
@@ -186,6 +192,8 @@ class AppState extends ChangeNotifier {
       displayName: displayName.trim(),
       role: role,
       gradeOrSchoolNote: gradeOrSchoolNote.trim(),
+      classAdvisorName: classAdvisorName.trim(),
+      classAdvisorContact: classAdvisorContact.trim(),
     );
     _currentUser = updated;
     await _storage.saveActiveUser(updated);

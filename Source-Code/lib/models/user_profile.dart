@@ -4,6 +4,8 @@ class UserProfile {
   final String username;
   final String role;
   final String gradeOrSchoolNote;
+  final String classAdvisorName;
+  final String classAdvisorContact;
   final bool isGuest;
   final String passcodeHash;
   final bool pinLockEnabled;
@@ -17,6 +19,8 @@ class UserProfile {
     required this.username,
     required this.role,
     this.gradeOrSchoolNote = '',
+    this.classAdvisorName = '',
+    this.classAdvisorContact = '',
     this.isGuest = false,
     this.passcodeHash = '',
     this.pinLockEnabled = false,
@@ -26,12 +30,12 @@ class UserProfile {
   });
 
   factory UserProfile.guest() => const UserProfile(
-        id: 'guest',
-        displayName: 'Guest Student',
-        username: 'guest',
-        role: 'Student',
-        isGuest: true,
-      );
+    id: 'guest',
+    displayName: 'Guest Student',
+    username: 'guest',
+    role: 'Student',
+    isGuest: true,
+  );
 
   UserProfile copyWith({
     String? id,
@@ -39,6 +43,8 @@ class UserProfile {
     String? username,
     String? role,
     String? gradeOrSchoolNote,
+    String? classAdvisorName,
+    String? classAdvisorContact,
     bool? isGuest,
     String? passcodeHash,
     bool? pinLockEnabled,
@@ -52,6 +58,8 @@ class UserProfile {
       username: username ?? this.username,
       role: role ?? this.role,
       gradeOrSchoolNote: gradeOrSchoolNote ?? this.gradeOrSchoolNote,
+      classAdvisorName: classAdvisorName ?? this.classAdvisorName,
+      classAdvisorContact: classAdvisorContact ?? this.classAdvisorContact,
       isGuest: isGuest ?? this.isGuest,
       passcodeHash: passcodeHash ?? this.passcodeHash,
       pinLockEnabled: pinLockEnabled ?? this.pinLockEnabled,
@@ -62,30 +70,34 @@ class UserProfile {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'displayName': displayName,
-        'username': username,
-        'role': role,
-        'gradeOrSchoolNote': gradeOrSchoolNote,
-        'isGuest': isGuest,
-        'passcodeHash': passcodeHash,
-        'pinLockEnabled': pinLockEnabled,
-        'pinHash': pinHash,
-        'remindersEnabled': remindersEnabled,
-        'themePreference': themePreference,
-      };
+    'id': id,
+    'displayName': displayName,
+    'username': username,
+    'role': role,
+    'gradeOrSchoolNote': gradeOrSchoolNote,
+    'classAdvisorName': classAdvisorName,
+    'classAdvisorContact': classAdvisorContact,
+    'isGuest': isGuest,
+    'passcodeHash': passcodeHash,
+    'pinLockEnabled': pinLockEnabled,
+    'pinHash': pinHash,
+    'remindersEnabled': remindersEnabled,
+    'themePreference': themePreference,
+  };
 
   factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
-        id: json['id'] as String? ?? 'guest',
-        displayName: json['displayName'] as String? ?? 'Student',
-        username: json['username'] as String? ?? 'student',
-        role: json['role'] as String? ?? 'Student',
-        gradeOrSchoolNote: json['gradeOrSchoolNote'] as String? ?? '',
-        isGuest: json['isGuest'] as bool? ?? false,
-        passcodeHash: json['passcodeHash'] as String? ?? '',
-        pinLockEnabled: json['pinLockEnabled'] as bool? ?? false,
-        pinHash: json['pinHash'] as String? ?? '',
-        remindersEnabled: json['remindersEnabled'] as bool? ?? true,
-        themePreference: json['themePreference'] as String? ?? 'light',
-      );
+    id: json['id'] as String? ?? 'guest',
+    displayName: json['displayName'] as String? ?? 'Student',
+    username: json['username'] as String? ?? 'student',
+    role: json['role'] as String? ?? 'Student',
+    gradeOrSchoolNote: json['gradeOrSchoolNote'] as String? ?? '',
+    classAdvisorName: json['classAdvisorName'] as String? ?? '',
+    classAdvisorContact: json['classAdvisorContact'] as String? ?? '',
+    isGuest: json['isGuest'] as bool? ?? false,
+    passcodeHash: json['passcodeHash'] as String? ?? '',
+    pinLockEnabled: json['pinLockEnabled'] as bool? ?? false,
+    pinHash: json['pinHash'] as String? ?? '',
+    remindersEnabled: json['remindersEnabled'] as bool? ?? true,
+    themePreference: json['themePreference'] as String? ?? 'light',
+  );
 }

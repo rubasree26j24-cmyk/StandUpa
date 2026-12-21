@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
 import '../../providers/app_state.dart';
@@ -58,7 +59,8 @@ class HomeDashboardScreen extends StatelessWidget {
           final name = user?.displayName ?? 'Friend';
           final progress = appState.overallPreparationProgress;
           final pct = (progress * 100).round();
-          final tipIndex = DateTime.now().day % AppConstants.dailySafetyTips.length;
+          final tipIndex =
+              DateTime.now().day % AppConstants.dailySafetyTips.length;
           final dailyTip = AppConstants.dailySafetyTips[tipIndex];
 
           return ListView(
@@ -141,9 +143,7 @@ class HomeDashboardScreen extends StatelessWidget {
                           label: '${appState.incidents.length} Incidents',
                         ),
                         const SizedBox(width: 8),
-                        _MiniStatPill(
-                          label: '${appState.notes.length} Notes',
-                        ),
+                        _MiniStatPill(label: '${appState.notes.length} Notes'),
                       ],
                     ),
                   ],
@@ -242,7 +242,8 @@ class HomeDashboardScreen extends StatelessWidget {
                     color: AppTheme.softSky,
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => const ReportingGuideScreen(),
+                        builder: (_) =>
+                            ReportingGuideScreen(appState: appState),
                       ),
                     ),
                   ),
@@ -309,8 +310,9 @@ class HomeDashboardScreen extends StatelessWidget {
               Card(
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor:
-                        AppTheme.primaryPurple.withValues(alpha: 0.14),
+                    backgroundColor: AppTheme.primaryPurple.withValues(
+                      alpha: 0.14,
+                    ),
                     child: const Icon(
                       Icons.help_outline_rounded,
                       color: AppTheme.primaryPurple,

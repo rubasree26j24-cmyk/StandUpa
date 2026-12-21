@@ -81,9 +81,21 @@ void main() {
     final okLogin = await state.login(username: 'ananya1', passcode: '1234');
     expect(okLogin, isNull);
     expect(state.notes.length, 1);
+
+    await state.updateProfile(
+      displayName: 'Ananya',
+      role: 'Student',
+      gradeOrSchoolNote: 'Class 9A',
+      classAdvisorName: 'Ms. Nair',
+      classAdvisorContact: 'advisor@school.example',
+    );
+    expect(state.currentUser?.classAdvisorName, 'Ms. Nair');
+    expect(state.currentUser?.classAdvisorContact, 'advisor@school.example');
   });
 
-  testWidgets('StandUpa renders welcome, guest login, dashboard, and modules', (tester) async {
+  testWidgets('StandUpa renders welcome, guest login, dashboard, and modules', (
+    tester,
+  ) async {
     final state = AppState();
     await state.initialize();
 
@@ -116,9 +128,6 @@ void main() {
 
     await tester.tap(find.text('Know Your Rights'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Educational Awareness vs. Legal Advice'),
-      findsOneWidget,
-    );
+    expect(find.text('Educational Awareness vs. Legal Advice'), findsOneWidget);
   });
 }
