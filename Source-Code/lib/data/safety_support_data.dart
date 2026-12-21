@@ -1,36 +1,33 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/awareness_content.dart';
 
 const List<HelplineContact> emergencyHelplines = [
   HelplineContact(
     name: 'Childline India',
     number: '1098',
-    description:
-        '24/7 free emergency helpline for children in need of care, safety, or protection.',
+    description: '24/7 free emergency helpline for children in need of care, safety, or protection.',
     availability: '24 x 7 • Toll-Free',
     icon: Icons.child_care_rounded,
   ),
   HelplineContact(
     name: 'National Emergency Number',
     number: '112',
-    description:
-        'Single emergency response number for police, medical, or immediate danger.',
+    description: 'Single emergency response number for police, medical, or immediate danger.',
     availability: '24 x 7 • All-in-One Emergency',
     icon: Icons.emergency_rounded,
   ),
   HelplineContact(
     name: 'National Cyber Crime Helpline',
     number: '1930',
-    description:
-        'Report serious cyberbullying, blackmail, fake profiles, or online harassment.',
+    description: 'Report serious cyberbullying, blackmail, fake profiles, or online harassment.',
     availability: '24 x 7 • Cyber Safety',
     icon: Icons.security_rounded,
   ),
   HelplineContact(
     name: 'Police Emergency',
     number: '100',
-    description:
-        'Direct police assistance during physical threats, assault, or urgent safety risks.',
+    description: 'Direct police assistance during physical threats, assault, or urgent safety risks.',
     availability: '24 x 7 • Police',
     icon: Icons.local_police_rounded,
   ),

@@ -1,12 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-enum BullyingType {
-  physical,
-  verbal,
-  social,
-  emotional,
-  cyber,
-}
+enum BullyingType { physical, verbal, social, emotional, cyber }
 
 extension BullyingTypeExt on BullyingType {
   String get label {
@@ -111,18 +105,18 @@ class IncidentRecord {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'dateTime': dateTime.toIso8601String(),
-        'location': location,
-        'type': type.name,
-        'description': description,
-        'witnesses': witnesses,
-        'evidenceRefs': evidenceRefs,
-        'notes': notes,
-        'createdAt': createdAt.toIso8601String(),
-        'updatedAt': updatedAt.toIso8601String(),
-      };
+    'id': id,
+    'title': title,
+    'dateTime': dateTime.toIso8601String(),
+    'location': location,
+    'type': type.name,
+    'description': description,
+    'witnesses': witnesses,
+    'evidenceRefs': evidenceRefs,
+    'notes': notes,
+    'createdAt': createdAt.toIso8601String(),
+    'updatedAt': updatedAt.toIso8601String(),
+  };
 
   factory IncidentRecord.fromJson(Map<String, dynamic> json) {
     final typeName = json['type'] as String? ?? 'verbal';
@@ -133,7 +127,8 @@ class IncidentRecord {
     return IncidentRecord(
       id: json['id'] as String,
       title: json['title'] as String? ?? 'Incident',
-      dateTime: DateTime.tryParse(json['dateTime'] as String? ?? '') ??
+      dateTime:
+          DateTime.tryParse(json['dateTime'] as String? ?? '') ??
           DateTime.now(),
       location: json['location'] as String? ?? '',
       type: parsedType,
@@ -141,9 +136,11 @@ class IncidentRecord {
       witnesses: json['witnesses'] as String? ?? '',
       evidenceRefs: json['evidenceRefs'] as String? ?? '',
       notes: json['notes'] as String? ?? '',
-      createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
+      createdAt:
+          DateTime.tryParse(json['createdAt'] as String? ?? '') ??
           DateTime.now(),
-      updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
+      updatedAt:
+          DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
           DateTime.now(),
     );
   }
@@ -164,6 +161,7 @@ $description
 Witnesses: ${witnesses.isEmpty ? 'None noted' : witnesses}
 Evidence References: ${evidenceRefs.isEmpty ? 'None noted' : evidenceRefs}
 Additional Notes: ${notes.isEmpty ? 'None' : notes}
-'''.trim();
+'''
+        .trim();
   }
 }

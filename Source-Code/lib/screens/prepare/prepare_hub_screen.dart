@@ -6,6 +6,7 @@ import '../../widgets/module_card.dart';
 import 'checklist_screen.dart';
 import 'incident_list_screen.dart';
 import 'reporting_guide_screen.dart';
+import 'submit_complaint_screen.dart';
 
 class PrepareHubScreen extends StatelessWidget {
   final AppState appState;
@@ -72,6 +73,32 @@ class PrepareHubScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
                     builder: (_) => ChecklistScreen(appState: appState),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              if (appState.currentUser?.role == 'Student') ...[
+                ModuleCard(
+                  title: 'Submit Complaint to Class Advisor',
+                  subtitle: 'Send the complaint securely to the assigned class advisor and track its status.',
+                  icon: Icons.send_rounded,
+                  color: AppTheme.primaryPurple,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => SubmitComplaintScreen(appState: appState),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              ModuleCard(
+                title: 'Submit a Complaint',
+                subtitle: 'File a complaint regarding an incident or report.',
+                icon: Icons.report_problem_rounded,
+                color: AppTheme.dangerRed,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => SubmitComplaintScreen(appState: appState),
                   ),
                 ),
               ),

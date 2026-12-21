@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
 import '../../providers/app_state.dart';
@@ -22,22 +23,19 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       icon: Icons.gavel_rounded,
       color: AppTheme.primaryBlue,
       title: 'Understand Bullying & Your Rights',
-      body:
-          'Learn the 5 forms of school bullying, how to recognize warning signs, and your basic rights and school safety duties explained in clear, everyday language.',
+      body: 'Learn the 5 forms of school bullying, how to recognize warning signs, and your basic rights and school safety duties explained in clear, everyday language.',
     ),
     (
       icon: Icons.assignment_turned_in_rounded,
       color: AppTheme.primaryPurple,
       title: 'Prepare Clear, Confident Reports',
-      body:
-          'Follow an 8-step preparation guide, document incident facts safely, practice real-life scenarios, and use ready-to-copy report templates.',
+      body: 'Follow an 8-step preparation guide, document incident facts safely, practice real-life scenarios, and use ready-to-copy report templates.',
     ),
     (
       icon: Icons.verified_user_rounded,
       color: AppTheme.softSky,
       title: 'Private & Stored Only on Your Device',
-      body:
-          'Your notes, checklist progress, and incident records stay offline on your phone. Nothing is ever shared unless you explicitly choose to share it.',
+      body: 'Your notes, checklist progress, and incident records stay offline on your phone. Nothing is ever shared unless you explicitly choose to share it.',
     ),
   ];
 
@@ -106,11 +104,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             color: slide.color.withValues(alpha: 0.12),
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(
-                            slide.icon,
-                            size: 56,
-                            color: slide.color,
-                          ),
+                          child: Icon(slide.icon, size: 56, color: slide.color),
                         ),
                         const SizedBox(height: 28),
                         Text(

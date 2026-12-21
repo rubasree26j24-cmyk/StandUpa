@@ -32,11 +32,7 @@ class EmptyStateWidget extends StatelessWidget {
                 color: theme.colorScheme.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                size: 36,
-                color: theme.colorScheme.primary,
-              ),
+              child: Icon(icon, size: 36, color: theme.colorScheme.primary),
             ),
             const SizedBox(height: 16),
             Text(

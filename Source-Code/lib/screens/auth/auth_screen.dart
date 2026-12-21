@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/validators.dart';
@@ -240,7 +241,9 @@ class _AuthScreenState extends State<AuthScreen> {
                                     ),
                                   )
                                 : Text(
-                                    _isRegister ? 'Create Local Account' : 'Sign In',
+                                    _isRegister
+                                        ? 'Create Local Account'
+                                        : 'Sign In',
                                   ),
                           ),
                         ),

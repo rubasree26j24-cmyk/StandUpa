@@ -22,6 +22,10 @@ class ProfileSettingsScreen extends StatelessWidget {
     final advisorContactCtrl = TextEditingController(
       text: user.classAdvisorContact,
     );
+    final advisorUidCtrl = TextEditingController(text: user.classAdvisorUid);
+    final advisorEmailCtrl = TextEditingController(
+      text: user.classAdvisorEmail,
+    );
     String role = AppConstants.userRoles.contains(user.role)
         ? user.role
         : AppConstants.userRoles.first;
@@ -80,6 +84,23 @@ class ProfileSettingsScreen extends StatelessWidget {
                       hintText: 'Email or phone number',
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: advisorUidCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Class Advisor Account ID (Optional)',
+                      hintText: 'Firebase advisor UID',
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: advisorEmailCtrl,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: const InputDecoration(
+                      labelText: 'Class Advisor Email (Optional)',
+                      hintText: 'advisor@school.example',
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -109,6 +130,8 @@ class ProfileSettingsScreen extends StatelessWidget {
         gradeOrSchoolNote: schoolCtrl.text,
         classAdvisorName: advisorNameCtrl.text,
         classAdvisorContact: advisorContactCtrl.text,
+        classAdvisorUid: advisorUidCtrl.text,
+        classAdvisorEmail: advisorEmailCtrl.text,
       );
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -124,6 +147,8 @@ class ProfileSettingsScreen extends StatelessWidget {
     schoolCtrl.dispose();
     advisorNameCtrl.dispose();
     advisorContactCtrl.dispose();
+    advisorUidCtrl.dispose();
+    advisorEmailCtrl.dispose();
   }
 
   Future<void> _togglePin(BuildContext context, bool enable) async {

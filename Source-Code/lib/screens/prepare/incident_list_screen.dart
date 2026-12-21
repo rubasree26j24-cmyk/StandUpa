@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import '../../core/constants/app_constants.dart';
 import '../../models/incident_record.dart';
 import '../../providers/app_state.dart';
@@ -22,7 +23,8 @@ class IncidentListScreen extends StatelessWidget {
       floatingActionButton: ListenableBuilder(
         listenable: appState,
         builder: (context, _) {
-          final locked = (appState.currentUser?.pinLockEnabled ?? false) &&
+          final locked =
+              (appState.currentUser?.pinLockEnabled ?? false) &&
               !appState.isSessionUnlocked;
           if (locked) return const SizedBox.shrink();
           return FloatingActionButton.extended(
@@ -55,8 +57,7 @@ class IncidentListScreen extends StatelessWidget {
                       EmptyStateWidget(
                         icon: Icons.note_alt_outlined,
                         title: 'No Incident Records Yet',
-                        message:
-                            'Keep a private timeline of what happened, dates, locations, witnesses, and saved evidence. Nothing is shared without your explicit action.',
+                        message: 'Keep a private timeline of what happened, dates, locations, witnesses, and saved evidence. Nothing is shared without your explicit action.',
                         actionLabel: 'Add First Record',
                         onAction: () => Navigator.of(context).push(
                           MaterialPageRoute(
@@ -76,17 +77,14 @@ class IncidentListScreen extends StatelessWidget {
                           padding: EdgeInsets.only(bottom: 12),
                           child: DisclaimerBanner(
                             title: 'Private Local Records',
-                            message:
-                                'Tap any record to view, edit, delete, or copy a summary for a trusted adult.',
+                            message: 'Tap any record to view, edit, delete, or copy a summary for a trusted adult.',
                             icon: Icons.verified_user_outlined,
                           ),
                         );
                       }
                       final rec = appState.incidents[index - 1];
-                      final dateStr =
-                          DateFormat('dd MMM yyyy • hh:mm a').format(
-                        rec.dateTime,
-                      );
+                      final dateStr = DateFormat('dd MMM yyyy • hh:mm a')
+                          .format(rec.dateTime);
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 12),
                         child: Card(
@@ -129,17 +127,19 @@ class IncidentListScreen extends StatelessWidget {
                                           rec.title,
                                           style: theme.textTheme.titleMedium
                                               ?.copyWith(
-                                            fontWeight: FontWeight.w700,
-                                          ),
+                                                fontWeight: FontWeight.w700,
+                                              ),
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
                                           '$dateStr • ${rec.location}',
                                           style: theme.textTheme.bodySmall
                                               ?.copyWith(
-                                            color: theme.colorScheme.onSurface
-                                                .withValues(alpha: 0.7),
-                                          ),
+                                                color: theme
+                                                    .colorScheme
+                                                    .onSurface
+                                                    .withValues(alpha: 0.7),
+                                              ),
                                         ),
                                         const SizedBox(height: 6),
                                         Text(

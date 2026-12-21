@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../models/incident_record.dart';
 import '../../providers/app_state.dart';
@@ -16,7 +17,10 @@ class IncidentDetailScreen extends StatelessWidget {
     required this.incidentId,
   });
 
-  Future<void> _confirmDelete(BuildContext context, IncidentRecord record) async {
+  Future<void> _confirmDelete(
+    BuildContext context,
+    IncidentRecord record,
+  ) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -51,8 +55,9 @@ class IncidentDetailScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: appState,
       builder: (context, _) {
-        final match =
-            appState.incidents.where((e) => e.id == incidentId).toList();
+        final match = appState.incidents
+            .where((e) => e.id == incidentId)
+            .toList();
         if (match.isEmpty) {
           return Scaffold(
             appBar: AppBar(title: const Text('Incident Record')),
@@ -60,8 +65,8 @@ class IncidentDetailScreen extends StatelessWidget {
           );
         }
         final record = match.first;
-        final formattedDate =
-            DateFormat('dd MMM yyyy • hh:mm a').format(record.dateTime);
+        final formattedDate = DateFormat('dd MMM yyyy • hh:mm a')
+            .format(record.dateTime);
 
         return Scaffold(
           appBar: AppBar(
@@ -121,10 +126,7 @@ class IncidentDetailScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      _MetaRow(
-                        icon: Icons.event_rounded,
-                        text: formattedDate,
-                      ),
+                      _MetaRow(icon: Icons.event_rounded, text: formattedDate),
                       const SizedBox(height: 4),
                       _MetaRow(
                         icon: Icons.location_on_outlined,
@@ -135,16 +137,10 @@ class IncidentDetailScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              _DetailBlock(
-                title: 'What Happened',
-                body: record.description,
-              ),
+              _DetailBlock(title: 'What Happened', body: record.description),
               if (record.witnesses.isNotEmpty) ...[
                 const SizedBox(height: 12),
-                _DetailBlock(
-                  title: 'Witnesses',
-                  body: record.witnesses,
-                ),
+                _DetailBlock(title: 'Witnesses', body: record.witnesses),
               ],
               if (record.evidenceRefs.isNotEmpty) ...[
                 const SizedBox(height: 12),
@@ -155,10 +151,7 @@ class IncidentDetailScreen extends StatelessWidget {
               ],
               if (record.notes.isNotEmpty) ...[
                 const SizedBox(height: 12),
-                _DetailBlock(
-                  title: 'Additional Notes',
-                  body: record.notes,
-                ),
+                _DetailBlock(title: 'Additional Notes', body: record.notes),
               ],
               const SizedBox(height: 18),
               FilledButton.icon(

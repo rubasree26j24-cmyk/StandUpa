@@ -6,6 +6,8 @@ class UserProfile {
   final String gradeOrSchoolNote;
   final String classAdvisorName;
   final String classAdvisorContact;
+  final String classAdvisorUid;
+  final String classAdvisorEmail;
   final bool isGuest;
   final String passcodeHash;
   final bool pinLockEnabled;
@@ -21,6 +23,8 @@ class UserProfile {
     this.gradeOrSchoolNote = '',
     this.classAdvisorName = '',
     this.classAdvisorContact = '',
+    this.classAdvisorUid = '',
+    this.classAdvisorEmail = '',
     this.isGuest = false,
     this.passcodeHash = '',
     this.pinLockEnabled = false,
@@ -45,6 +49,8 @@ class UserProfile {
     String? gradeOrSchoolNote,
     String? classAdvisorName,
     String? classAdvisorContact,
+    String? classAdvisorUid,
+    String? classAdvisorEmail,
     bool? isGuest,
     String? passcodeHash,
     bool? pinLockEnabled,
@@ -60,6 +66,8 @@ class UserProfile {
       gradeOrSchoolNote: gradeOrSchoolNote ?? this.gradeOrSchoolNote,
       classAdvisorName: classAdvisorName ?? this.classAdvisorName,
       classAdvisorContact: classAdvisorContact ?? this.classAdvisorContact,
+      classAdvisorUid: classAdvisorUid ?? this.classAdvisorUid,
+      classAdvisorEmail: classAdvisorEmail ?? this.classAdvisorEmail,
       isGuest: isGuest ?? this.isGuest,
       passcodeHash: passcodeHash ?? this.passcodeHash,
       pinLockEnabled: pinLockEnabled ?? this.pinLockEnabled,
@@ -77,6 +85,8 @@ class UserProfile {
     'gradeOrSchoolNote': gradeOrSchoolNote,
     'classAdvisorName': classAdvisorName,
     'classAdvisorContact': classAdvisorContact,
+    'classAdvisorUid': classAdvisorUid,
+    'classAdvisorEmail': classAdvisorEmail,
     'isGuest': isGuest,
     'passcodeHash': passcodeHash,
     'pinLockEnabled': pinLockEnabled,
@@ -93,6 +103,8 @@ class UserProfile {
     gradeOrSchoolNote: json['gradeOrSchoolNote'] as String? ?? '',
     classAdvisorName: json['classAdvisorName'] as String? ?? '',
     classAdvisorContact: json['classAdvisorContact'] as String? ?? '',
+    classAdvisorUid: json['classAdvisorUid'] as String? ?? '',
+    classAdvisorEmail: json['classAdvisorEmail'] as String? ?? '',
     isGuest: json['isGuest'] as bool? ?? false,
     passcodeHash: json['passcodeHash'] as String? ?? '',
     pinLockEnabled: json['pinLockEnabled'] as bool? ?? false,

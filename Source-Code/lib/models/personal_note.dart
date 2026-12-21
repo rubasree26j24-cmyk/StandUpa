@@ -29,19 +29,19 @@ class PersonalNote {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'category': category,
-        'content': content,
-        'updatedAt': updatedAt.toIso8601String(),
-      };
+    'id': id,
+    'title': title,
+    'category': category,
+    'content': content,
+    'updatedAt': updatedAt.toIso8601String(),
+  };
 
   factory PersonalNote.fromJson(Map<String, dynamic> json) => PersonalNote(
-        id: json['id'] as String,
-        title: json['title'] as String? ?? 'Note',
-        category: json['category'] as String? ?? 'General',
-        content: json['content'] as String? ?? '',
-        updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
-            DateTime.now(),
-      );
+    id: json['id'] as String,
+    title: json['title'] as String? ?? 'Note',
+    category: json['category'] as String? ?? 'General',
+    content: json['content'] as String? ?? '',
+    updatedAt:
+        DateTime.tryParse(json['updatedAt'] as String? ?? '') ?? DateTime.now(),
+  );
 }

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/validators.dart';
 import '../../data/bullying_types_data.dart';
@@ -47,7 +48,8 @@ class PersonalReferenceScreen extends StatelessWidget {
                 children: [
                   TextFormField(
                     controller: titleCtrl,
-                    validator: (v) => Validators.requiredField(v, label: 'Title'),
+                    validator: (v) =>
+                        Validators.requiredField(v, label: 'Title'),
                     decoration: const InputDecoration(labelText: 'Title *'),
                   ),
                   const SizedBox(height: 12),
@@ -180,8 +182,7 @@ class PersonalReferenceScreen extends StatelessWidget {
                     child: EmptyStateWidget(
                       icon: Icons.sticky_note_2_outlined,
                       title: 'No Personal Notes Yet',
-                      message:
-                          'Store trusted adult contact details, questions for your counselor, or personal reminders privately.',
+                      message: 'Store trusted adult contact details, questions for your counselor, or personal reminders privately.',
                       actionLabel: 'Create Note',
                       onAction: () => _openNoteDialog(context),
                     ),
@@ -230,7 +231,8 @@ class PersonalReferenceScreen extends StatelessWidget {
                   ),
                 const SizedBox(height: 16),
                 _SectionHeader(
-                  title: 'Saved Incident Records (${appState.incidents.length})',
+                  title:
+                      'Saved Incident Records (${appState.incidents.length})',
                   actionLabel: 'Manage All',
                   onAction: () => Navigator.of(context).push(
                     MaterialPageRoute(
@@ -250,7 +252,9 @@ class PersonalReferenceScreen extends StatelessWidget {
                     ),
                   )
                 else
-                  ...appState.incidents.take(3).map(
+                  ...appState.incidents
+                      .take(3)
+                      .map(
                         (rec) => Padding(
                           padding: const EdgeInsets.only(bottom: 8),
                           child: Card(
@@ -282,9 +286,7 @@ class PersonalReferenceScreen extends StatelessWidget {
                         ),
                       ),
                 const SizedBox(height: 16),
-                _SectionHeader(
-                  title: 'Saved Legal & Awareness Bookmarks',
-                ),
+                _SectionHeader(title: 'Saved Legal & Awareness Bookmarks'),
                 const SizedBox(height: 8),
                 ..._buildBookmarksList(context, theme),
                 const SizedBox(height: 16),
@@ -413,11 +415,7 @@ class _SectionHeader extends StatelessWidget {
   final String? actionLabel;
   final VoidCallback? onAction;
 
-  const _SectionHeader({
-    required this.title,
-    this.actionLabel,
-    this.onAction,
-  });
+  const _SectionHeader({required this.title, this.actionLabel, this.onAction});
 
   @override
   Widget build(BuildContext context) {

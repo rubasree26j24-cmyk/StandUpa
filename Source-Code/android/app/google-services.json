@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "203192240233",
+    "project_id": "standupa-complaints",
+    "storage_bucket": "standupa-complaints.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:203192240233:android:b736643e19e83857cb3af8",
+        "android_client_info": {
+          "package_name": "com.standupa.standupa"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDa4YFJEvxU85a0pjEOqIZK3Bciap22HY4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

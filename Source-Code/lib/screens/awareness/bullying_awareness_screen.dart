@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../data/bullying_types_data.dart';
 import '../../models/awareness_content.dart';
@@ -105,17 +106,17 @@ class BullyingAwarenessScreen extends StatelessWidget {
                                         cat.title,
                                         style: theme.textTheme.titleMedium
                                             ?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                        ),
+                                              fontWeight: FontWeight.w700,
+                                            ),
                                       ),
                                       const SizedBox(height: 2),
                                       Text(
                                         cat.shortSummary,
                                         style: theme.textTheme.bodySmall
                                             ?.copyWith(
-                                          color: theme.colorScheme.onSurface
-                                              .withValues(alpha: 0.72),
-                                        ),
+                                              color: theme.colorScheme.onSurface
+                                                  .withValues(alpha: 0.72),
+                                            ),
                                       ),
                                     ],
                                   ),
@@ -151,10 +152,8 @@ class BullyingAwarenessScreen extends StatelessWidget {
   void _openCategoryDetail(BuildContext context, BullyingCategoryInfo cat) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => _BullyingCategoryDetailScreen(
-          category: cat,
-          appState: appState,
-        ),
+        builder: (_) =>
+            _BullyingCategoryDetailScreen(category: cat, appState: appState),
       ),
     );
   }
@@ -182,7 +181,9 @@ class _BullyingCategoryDetailScreen extends StatelessWidget {
             builder: (context, _) {
               final saved = appState.isBookmarked(bookmarkId);
               return IconButton(
-                tooltip: saved ? 'Remove Bookmark' : 'Save to Personal Reference',
+                tooltip: saved
+                    ? 'Remove Bookmark'
+                    : 'Save to Personal Reference',
                 onPressed: () {
                   appState.toggleBookmark(bookmarkId);
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -197,7 +198,9 @@ class _BullyingCategoryDetailScreen extends StatelessWidget {
                   );
                 },
                 icon: Icon(
-                  saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                  saved
+                      ? Icons.bookmark_rounded
+                      : Icons.bookmark_border_rounded,
                 ),
               );
             },

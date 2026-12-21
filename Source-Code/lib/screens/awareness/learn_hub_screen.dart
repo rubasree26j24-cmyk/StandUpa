@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../providers/app_state.dart';
 import '../../widgets/module_card.dart';
@@ -38,23 +39,20 @@ class LearnHubScreen extends StatelessWidget {
               const SizedBox(height: 16),
               ModuleCard(
                 title: 'Bullying Awareness',
-                subtitle:
-                    'Physical, Verbal, Social, Emotional & Cyberbullying with examples and warning signs.',
+                subtitle: 'Physical, Verbal, Social, Emotional & Cyberbullying with examples and warning signs.',
                 icon: Icons.visibility_rounded,
                 color: AppTheme.primaryBlue,
                 badgeText: '${appState.completedAwarenessIds.length}/5',
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) =>
-                        BullyingAwarenessScreen(appState: appState),
+                    builder: (_) => BullyingAwarenessScreen(appState: appState),
                   ),
                 ),
               ),
               const SizedBox(height: 12),
               ModuleCard(
                 title: 'Know Your Rights',
-                subtitle:
-                    'Student rights, school anti-bullying duties, Indian legal protections & simple glossary.',
+                subtitle: 'Student rights, school anti-bullying duties, Indian legal protections & simple glossary.',
                 icon: Icons.gavel_rounded,
                 color: AppTheme.primaryPurple,
                 onTap: () => Navigator.of(context).push(
@@ -66,8 +64,7 @@ class LearnHubScreen extends StatelessWidget {
               const SizedBox(height: 12),
               ModuleCard(
                 title: 'Real-Life Scenarios & Quiz',
-                subtitle:
-                    'Practice real school situations, see preparation steps, and test your knowledge.',
+                subtitle: 'Practice real school situations, see preparation steps, and test your knowledge.',
                 icon: Icons.quiz_rounded,
                 color: AppTheme.softSky,
                 badgeText: appState.lastQuizScore != null

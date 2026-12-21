@@ -185,6 +185,8 @@ class AppState extends ChangeNotifier {
     required String gradeOrSchoolNote,
     String classAdvisorName = '',
     String classAdvisorContact = '',
+    String classAdvisorUid = '',
+    String classAdvisorEmail = '',
   }) async {
     final user = _currentUser;
     if (user == null) return;
@@ -194,6 +196,8 @@ class AppState extends ChangeNotifier {
       gradeOrSchoolNote: gradeOrSchoolNote.trim(),
       classAdvisorName: classAdvisorName.trim(),
       classAdvisorContact: classAdvisorContact.trim(),
+      classAdvisorUid: classAdvisorUid.trim(),
+      classAdvisorEmail: classAdvisorEmail.trim(),
     );
     _currentUser = updated;
     await _storage.saveActiveUser(updated);

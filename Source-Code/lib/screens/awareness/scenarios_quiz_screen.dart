@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../data/scenarios_quiz_data.dart';
 import '../../models/awareness_content.dart';
@@ -77,9 +78,7 @@ class _ScenariosQuizScreenState extends State<ScenariosQuizScreen> {
               onSelectionChanged: (v) => setState(() => _tabIndex = v.first),
             ),
           ),
-          Expanded(
-            child: _tabIndex == 0 ? _buildScenarios() : _buildQuiz(),
-          ),
+          Expanded(child: _tabIndex == 0 ? _buildScenarios() : _buildQuiz()),
         ],
       ),
     );
@@ -176,9 +175,7 @@ class _ScenariosQuizScreenState extends State<ScenariosQuizScreen> {
                             widget.appState.markScenarioCompleted(item.id);
                           }
                         },
-                        children: [
-                          _ScenarioDetailBlock(item: item),
-                        ],
+                        children: [_ScenarioDetailBlock(item: item)],
                       ),
                     ],
                   ),
@@ -208,7 +205,9 @@ class _ScenariosQuizScreenState extends State<ScenariosQuizScreen> {
                   Icon(
                     passed ? Icons.emoji_events_rounded : Icons.school_rounded,
                     size: 56,
-                    color: passed ? AppTheme.successGreen : AppTheme.primaryBlue,
+                    color: passed
+                        ? AppTheme.successGreen
+                        : AppTheme.primaryBlue,
                   ),
                   const SizedBox(height: 14),
                   Text(
@@ -324,7 +323,8 @@ class _ScenariosQuizScreenState extends State<ScenariosQuizScreen> {
                           color: bgColor,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: borderColor ??
+                            color:
+                                borderColor ??
                                 theme.colorScheme.outline.withValues(
                                   alpha: 0.35,
                                 ),

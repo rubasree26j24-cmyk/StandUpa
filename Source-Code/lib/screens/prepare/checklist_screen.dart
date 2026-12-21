@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../providers/app_state.dart';
 
@@ -120,13 +121,13 @@ class ChecklistScreen extends StatelessWidget {
                                 children: [
                                   Text(
                                     'Step ${item.stepNumber}: ${item.title}',
-                                    style:
-                                        theme.textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                      decoration: item.isCompleted
-                                          ? TextDecoration.lineThrough
-                                          : null,
-                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          decoration: item.isCompleted
+                                              ? TextDecoration.lineThrough
+                                              : null,
+                                        ),
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
@@ -149,7 +150,8 @@ class ChecklistScreen extends StatelessWidget {
                                     padding: const EdgeInsets.all(10),
                                     decoration: BoxDecoration(
                                       color: theme
-                                          .colorScheme.surfaceContainerHighest
+                                          .colorScheme
+                                          .surfaceContainerHighest
                                           .withValues(alpha: 0.45),
                                       borderRadius: BorderRadius.circular(10),
                                     ),

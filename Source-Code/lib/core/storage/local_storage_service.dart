@@ -1,6 +1,8 @@
 import 'dart:convert';
+
 import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../models/incident_record.dart';
 import '../../models/personal_note.dart';
 import '../../models/user_profile.dart';
@@ -60,10 +62,8 @@ class LocalStorageService {
     try {
       final map = jsonDecode(raw) as Map<String, dynamic>;
       return map.map(
-        (key, value) => MapEntry(
-          key,
-          UserProfile.fromJson(value as Map<String, dynamic>),
-        ),
+        (key, value) =>
+            MapEntry(key, UserProfile.fromJson(value as Map<String, dynamic>)),
       );
     } catch (_) {
       return {};
@@ -173,10 +173,7 @@ class LocalStorageService {
     Set<String> values,
   ) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList(
-      _userScopeKey(userId, suffix),
-      values.toList(),
-    );
+    await prefs.setStringList(_userScopeKey(userId, suffix), values.toList());
   }
 
   Future<int?> getLastQuizScore(String userId) async {

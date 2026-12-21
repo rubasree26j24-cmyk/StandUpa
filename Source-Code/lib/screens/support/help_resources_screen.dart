@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/link_helper.dart';
 import '../../data/help_resources_data.dart';
@@ -164,9 +165,7 @@ class HelpResourcesScreen extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    saved
-                                        ? 'Removed from Personal Reference.'
-                                        : 'Article saved to Personal Reference.',
+                                    saved ? 'Removed from Personal Reference.' : 'Article saved to Personal Reference.',
                                   ),
                                   behavior: SnackBarBehavior.floating,
                                 ),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/link_helper.dart';
@@ -18,12 +19,7 @@ class KnowYourRightsScreen extends StatefulWidget {
 class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
   String _selectedFilter = 'All';
 
-  static const _filters = [
-    'All',
-    'Student Right',
-    'School Duty',
-    'Indian Law',
-  ];
+  static const _filters = ['All', 'Student Right', 'School Duty', 'Indian Law'];
 
   @override
   Widget build(BuildContext context) {
@@ -166,7 +162,10 @@ class _KnowYourRightsScreenState extends State<KnowYourRightsScreen> {
                             TextButton.icon(
                               onPressed: () =>
                                   LinkHelper.openUrl(context, item.url!),
-                              icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                              icon: const Icon(
+                                Icons.open_in_new_rounded,
+                                size: 18,
+                              ),
                               label: const Text('Visit Official Resource'),
                             ),
                           ],

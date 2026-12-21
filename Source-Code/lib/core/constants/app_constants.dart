@@ -18,6 +18,7 @@ class AppConstants {
     'Student',
     'Parent / Guardian',
     'Teacher / Counselor',
+    'Class Advisor',
     'Supporter',
   ];
 

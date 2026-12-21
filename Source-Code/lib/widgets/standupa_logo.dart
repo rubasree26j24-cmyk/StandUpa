@@ -1,15 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../core/theme/app_theme.dart';
 
 class StandUpaLogo extends StatelessWidget {
   final double size;
   final bool showBorder;
 
-  const StandUpaLogo({
-    super.key,
-    this.size = 84,
-    this.showBorder = true,
-  });
+  const StandUpaLogo({super.key, this.size = 84, this.showBorder = true});
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +17,7 @@ class StandUpaLogo extends StatelessWidget {
         gradient: AppTheme.brandGradient,
         borderRadius: BorderRadius.circular(size * 0.28),
         border: showBorder
-            ? Border.all(
-                color: Colors.white.withValues(alpha: 0.35),
-                width: 2,
-              )
+            ? Border.all(color: Colors.white.withValues(alpha: 0.35), width: 2)
             : null,
         boxShadow: [
           BoxShadow(

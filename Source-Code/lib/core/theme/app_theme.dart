@@ -198,9 +198,7 @@ class AppTheme {
           return TextStyle(
             fontSize: 12,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected
-                ? const Color(0xFF93C5FD)
-                : const Color(0xFF94A3B8),
+            color: selected ? const Color(0xFF93C5FD) : const Color(0xFF94A3B8),
           );
         }),
       ),

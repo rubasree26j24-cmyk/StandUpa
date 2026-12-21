@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /complaints/{complaintId} {
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.advisorUid is string
+        && request.resource.data.advisorUid.size() > 0
+        && request.resource.data.status == 'submitted';
+
+      allow read: if signedIn()
+        && (resource.data.studentUid == request.auth.uid
+          || resource.data.advisorUid == request.auth.uid);
+
+      allow update: if signedIn()
+        && resource.data.advisorUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    match /advisors/{advisorUid} {
+      allow read: if signedIn() && request.auth.uid == advisorUid;
+      allow write: if false;
+    }
+
+    match /users/{userUid} {
+      allow read, write: if signedIn() && request.auth.uid == userUid;
+    }
+  }
+}

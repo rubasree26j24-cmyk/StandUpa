@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+
 import '../../core/utils/validators.dart';
 import '../../models/incident_record.dart';
 import '../../providers/app_state.dart';
@@ -8,11 +9,7 @@ class IncidentFormScreen extends StatefulWidget {
   final AppState appState;
   final IncidentRecord? existing;
 
-  const IncidentFormScreen({
-    super.key,
-    required this.appState,
-    this.existing,
-  });
+  const IncidentFormScreen({super.key, required this.appState, this.existing});
 
   @override
   State<IncidentFormScreen> createState() => _IncidentFormScreenState();
@@ -204,8 +201,7 @@ class _IncidentFormScreenState extends State<IncidentFormScreen> {
                   Validators.minLength(v, 10, label: 'Description'),
               decoration: const InputDecoration(
                 labelText: 'What Happened (Factual Description) *',
-                hintText:
-                    'Write clearly what was said or done, in order.',
+                hintText: 'Write clearly what was said or done, in order.',
                 alignLabelWithHint: true,
               ),
             ),
@@ -240,7 +236,9 @@ class _IncidentFormScreenState extends State<IncidentFormScreen> {
               child: FilledButton.icon(
                 onPressed: _saving ? null : _save,
                 icon: const Icon(Icons.save_rounded),
-                label: Text(isEdit ? 'Save Changes' : 'Save Privately on Device'),
+                label: Text(
+                  isEdit ? 'Save Changes' : 'Save Privately on Device',
+                ),
               ),
             ),
           ],

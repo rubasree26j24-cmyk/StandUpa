@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../providers/app_state.dart';
 import '../../widgets/module_card.dart';
@@ -38,23 +39,22 @@ class PersonalSpaceHubScreen extends StatelessWidget {
               const SizedBox(height: 16),
               ModuleCard(
                 title: 'My Personal Reference',
-                subtitle:
-                    'Saved legal bookmarks, personal notes, incident records & activity progress.',
+                subtitle: 'Saved legal bookmarks, personal notes, incident records & activity progress.',
                 icon: Icons.folder_shared_rounded,
                 color: AppTheme.primaryPurple,
-                badgeText: (user?.pinLockEnabled ?? false) ? 'PIN Protected' : null,
+                badgeText: (user?.pinLockEnabled ?? false)
+                    ? 'PIN Protected'
+                    : null,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) =>
-                        PersonalReferenceScreen(appState: appState),
+                    builder: (_) => PersonalReferenceScreen(appState: appState),
                   ),
                 ),
               ),
               const SizedBox(height: 12),
               ModuleCard(
                 title: 'Profile & Settings',
-                subtitle:
-                    'Edit profile, Privacy PIN lock, Light/Dark theme, About & Privacy Policy.',
+                subtitle: 'Edit profile, Privacy PIN lock, Light/Dark theme, About & Privacy Policy.',
                 icon: Icons.settings_rounded,
                 color: AppTheme.primaryBlue,
                 onTap: () => Navigator.of(context).push(

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/link_helper.dart';
 import '../../data/safety_support_data.dart';
@@ -103,8 +104,9 @@ class SafetySupportScreen extends StatelessWidget {
                     vertical: 8,
                   ),
                   leading: CircleAvatar(
-                    backgroundColor:
-                        AppTheme.primaryBlue.withValues(alpha: 0.12),
+                    backgroundColor: AppTheme.primaryBlue.withValues(
+                      alpha: 0.12,
+                    ),
                     child: Icon(c.icon, color: AppTheme.primaryBlue),
                   ),
                   title: Text(
