@@ -39,6 +39,19 @@ class PrepareHubScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               ModuleCard(
+                title: 'Submit Complaint',
+                subtitle: 'File a complaint securely and send it to your assigned Class Advisor.',
+                icon: Icons.report_problem_rounded,
+                color: AppTheme.dangerRed,
+                badgeText: 'Send to Advisor',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => SubmitComplaintScreen(appState: appState),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              ModuleCard(
                 title: 'Reporting Preparation Guide',
                 subtitle: '8 step-by-step preparation instructions plus copyable sample report formats.',
                 icon: Icons.menu_book_rounded,
@@ -77,31 +90,6 @@ class PrepareHubScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              if (appState.currentUser?.role == 'Student') ...[
-                ModuleCard(
-                  title: 'Submit Complaint to Class Advisor',
-                  subtitle: 'Send the complaint securely to the assigned class advisor and track its status.',
-                  icon: Icons.send_rounded,
-                  color: AppTheme.primaryPurple,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => SubmitComplaintScreen(appState: appState),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-              ],
-              ModuleCard(
-                title: 'Submit a Complaint',
-                subtitle: 'File a complaint regarding an incident or report.',
-                icon: Icons.report_problem_rounded,
-                color: AppTheme.dangerRed,
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => SubmitComplaintScreen(appState: appState),
-                  ),
-                ),
-              ),
             ],
           );
         },

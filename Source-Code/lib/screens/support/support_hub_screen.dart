@@ -6,6 +6,7 @@ import '../../widgets/module_card.dart';
 import 'advisor_complaints_inbox_screen.dart';
 import 'help_resources_screen.dart';
 import 'safety_support_screen.dart';
+import '../prepare/submit_complaint_screen.dart';
 
 class SupportHubScreen extends StatelessWidget {
   final AppState appState;
@@ -70,6 +71,19 @@ class SupportHubScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
           ],
+          ModuleCard(
+            title: 'Submit Complaint',
+            subtitle:
+                'Send a complaint securely to your assigned Class Advisor.',
+            icon: Icons.report_problem_rounded,
+            color: AppTheme.primaryPurple,
+            badgeText: 'Send to Advisor',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => SubmitComplaintScreen(appState: appState),
+              ),
+            ),
+          ),
         ],
       ),
     );
