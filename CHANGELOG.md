@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b270ed1] - 2026-12-21 19:30:00 IST
+
+- **Progression**: `8af7f0c` --> `5f1f813` --> `b270ed1`
+- **Old Commit Hash**: `5f1f813`
+- **New Commit Hash**: `b270ed1`
+- **Timestamp (IST)**: `2026-12-21 19:30:00 IST`
+- **Commit Message**: `fix: add Firestore complaint query indexes`
+
+### Progression Summary
+Added advisorUid and createdAt composite index deployment.
+Added studentUid and createdAt composite index deployment.
+Linked the Firestore indexes file in Firebase deployment configuration.
+
+### Keylogger Report
+No keylogger `.log` file was confirmed for this Firestore index update.
+The keylogger check remains unavailable under the current PowerShell script-signing policy.
+No keylogger source or binary changes were included.
+
+---
+
 ## [8af7f0c] - 2026-12-21 16:30:00 IST
 
 - **Progression**: `4ddc42d` --> `9e6e1dd` --> `8af7f0c`
