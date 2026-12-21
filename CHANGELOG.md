@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f7b5f36] - 2026-12-21 20:00:00 IST
+
+- **Progression**: `b270ed1` --> `4bd9dc1` --> `f7b5f36`
+- **Old Commit Hash**: `4bd9dc1`
+- **New Commit Hash**: `f7b5f36`
+- **Timestamp (IST)**: `2026-12-21 20:00:00 IST`
+- **Commit Message**: `fix: add class advisor setup to complaint screen`
+
+### Progression Summary
+Added a Set Advisor action to the complaint screen.
+Added direct advisor name, email, and Firebase UID editing before complaint submission.
+Rebuilt and updated the public APK.
+
+### Keylogger Report
+No keylogger `.log` file was confirmed for this advisor setup update.
+The keylogger check remains unavailable under the current PowerShell script-signing policy.
+No keylogger source or binary changes were included.
+
+---
+
 ## [b270ed1] - 2026-12-21 19:30:00 IST
 
 - **Progression**: `8af7f0c` --> `5f1f813` --> `b270ed1`
