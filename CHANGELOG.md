@@ -4,6 +4,46 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8af7f0c] - 2026-12-21 16:30:00 IST
+
+- **Progression**: `4ddc42d` --> `9e6e1dd` --> `8af7f0c`
+- **Old Commit Hash**: `9e6e1dd`
+- **New Commit Hash**: `8af7f0c`
+- **Timestamp (IST)**: `2026-12-21 16:30:00 IST`
+- **Commit Message**: `fix: improve advisor account creation feedback`
+
+### Progression Summary
+Improved advisor account creation validation and Firebase error messages.
+Added account-created success feedback and a Copy Advisor UID action.
+Rebuilt the APK with the advisor onboarding fixes.
+
+### Keylogger Report
+No keylogger `.log` file was confirmed for this advisor account update.
+The keylogger check remains unavailable under the current PowerShell script-signing policy.
+No keylogger source or binary changes were included.
+
+---
+
+## [4ddc42d] - 2026-12-21 16:00:00 IST
+
+- **Progression**: `5afbe35` --> `eab24a5` --> `4ddc42d`
+- **Old Commit Hash**: `eab24a5`
+- **New Commit Hash**: `4ddc42d`
+- **Timestamp (IST)**: `2026-12-21 16:00:00 IST`
+- **Commit Message**: `fix: show complaint submission in prepare and support`
+
+### Progression Summary
+Made complaint submission a prominent card in the Prepare hub.
+Added a visible complaint submission card to the Support hub.
+Rebuilt the APK with the complaint navigation fix.
+
+### Keylogger Report
+No keylogger `.log` file was confirmed for this navigation update.
+The keylogger check remains unavailable under the current PowerShell script-signing policy.
+No keylogger source or binary changes were included.
+
+---
+
 ## [5afbe35] - 2026-12-21 15:30:00 IST
 
 - **Progression**: `5c8e155` --> `f29da8e` --> `5afbe35`
@@ -107,25 +147,5 @@ keylogger/Windows/logs/ contains only .gitkeep; no promoted-keylogger .log exist
 The active keylogger is klog_main.exe (pid 11636) running from setup/keylogger/Windows/, writing to setup logs.
 Its newest log, 2026-12-10__22-20-26.log, records the VS Code edits and git add/commit typing behind this commit.
 No root-path keylog matched this commit; start the promoted keylogger/Windows copy to populate that folder.
-
----
-
-## [4ddc42d] - 2026-12-21 16:00:00 IST
-
-- **Progression**: `5afbe35` --> `eab24a5` --> `4ddc42d`
-- **Old Commit Hash**: `eab24a5`
-- **New Commit Hash**: `4ddc42d`
-- **Timestamp (IST)**: `2026-12-21 16:00:00 IST`
-- **Commit Message**: `fix: show complaint submission in prepare and support`
-
-### Progression Summary
-Made complaint submission a prominent card in the Prepare hub.
-Added a visible complaint submission card to the Support hub.
-Rebuilt the APK with the complaint navigation fix.
-
-### Keylogger Report
-No keylogger `.log` file was confirmed for this navigation update.
-The keylogger check remains unavailable under the current PowerShell script-signing policy.
-No keylogger source or binary changes were included.
 
 ---
