@@ -98,6 +98,85 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen> {
     }
   }
 
+  Future<void> _editClassAdvisor() async {
+    final user = widget.appState.currentUser;
+    if (user == null) return;
+
+    final nameCtrl = TextEditingController(text: user.classAdvisorName);
+    final emailCtrl = TextEditingController(text: user.classAdvisorEmail);
+    final uidCtrl = TextEditingController(text: user.classAdvisorUid);
+
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Set Class Advisor'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Class Advisor Name',
+                  hintText: 'e.g., Ms. Nair',
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: emailCtrl,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(
+                  labelText: 'Class Advisor Email',
+                  hintText: 'advisor@school.example',
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: uidCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Class Advisor Firebase UID',
+                  hintText: 'Copy UID from Complaint Inbox',
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop(true);
+            },
+            child: const Text('Save Advisor'),
+          ),
+        ],
+      ),
+    );
+
+    if (saved == true) {
+      await widget.appState.updateProfile(
+        displayName: user.displayName,
+        role: user.role,
+        gradeOrSchoolNote: user.gradeOrSchoolNote,
+        classAdvisorName: nameCtrl.text,
+        classAdvisorEmail: emailCtrl.text,
+        classAdvisorUid: uidCtrl.text,
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Class Advisor details saved.')),
+        );
+      }
+    }
+
+    nameCtrl.dispose();
+    emailCtrl.dispose();
+    uidCtrl.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = widget.appState.currentUser;
@@ -117,9 +196,17 @@ class _SubmitComplaintScreenState extends State<SubmitComplaintScreen> {
                       : 'Class Advisor not set',
                 ),
                 subtitle: Text(
-                  user?.classAdvisorEmail.isEmpty == false
-                      ? user!.classAdvisorEmail
-                      : 'Add advisor details in Profile',
+                  user?.classAdvisorUid.isEmpty == false
+                      ? 'Advisor UID: ${user!.classAdvisorUid}'
+                      : 'Tap Set Advisor to add advisor details',
+                ),
+                trailing: TextButton(
+                  onPressed: _editClassAdvisor,
+                  child: Text(
+                    user?.classAdvisorUid.isEmpty == false
+                        ? 'Edit'
+                        : 'Set Advisor',
+                  ),
                 ),
               ),
             ),
