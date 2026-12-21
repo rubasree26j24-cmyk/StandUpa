@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5afbe35] - 2026-12-21 15:30:00 IST
+
+- **Progression**: `5c8e155` --> `f29da8e` --> `5afbe35`
+- **Old Commit Hash**: `f29da8e`
+- **New Commit Hash**: `5afbe35`
+- **Timestamp (IST)**: `2026-12-21 15:30:00 IST`
+- **Commit Message**: `feat: add Firebase class advisor complaints`
+
+### Progression Summary
+Connected StandUpa to Firebase project standupa-complaints for complaint delivery.
+Added anonymous student submission and email/password class-advisor inbox authentication.
+Added Firestore complaint records, advisor status updates, security rules, and Firebase Android configuration.
+Rebuilt and updated the release APK and app bundle with Firebase delivery support.
+
+### Keylogger Report
+No keylogger `.log` file was generated or confirmed for this feature checkpoint.
+The keylogger check remains unavailable under the current PowerShell script-signing policy.
+No keylogger source or binary changes were included in this commit.
+
+---
+
 ## [5c8e155] - 2026-12-21 12:00:00 IST
 
 - **Progression**: `46de61a` --> `32415a1` --> `5c8e155`
