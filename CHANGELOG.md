@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [64c8cb7] - 2026-12-23 12:00:00 IST
+
+- **Progression**: `f7b5f36` --> `b9db870` --> `64c8cb7`
+- **Old Commit Hash**: `b9db870`
+- **New Commit Hash**: `64c8cb7`
+- **Timestamp (IST)**: `2026-12-23 12:00:00 IST`
+- **Commit Message**: `feat: add advisor replies and complaint deletion`
+
+### Progression Summary
+Added advisor replies to student complaints and let advisors delete their assigned complaints.
+Added a student My Complaints screen showing status and advisor replies.
+Updated Firestore rules to permit assigned-advisor reply and deletion actions only.
+Rebuilt and updated the APK and app bundle.
+
+### Keylogger Report
+No keylogger `.log` file was generated or confirmed for this feature checkpoint.
+The keylogger check remains unavailable under the current PowerShell script-signing policy.
+No keylogger source or binary changes were included in this commit.
+
+---
+
 ## [f7b5f36] - 2026-12-21 20:00:00 IST
 
 - **Progression**: `b270ed1` --> `4bd9dc1` --> `f7b5f36`
