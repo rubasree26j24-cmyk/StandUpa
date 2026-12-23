@@ -30,6 +30,8 @@ class ComplaintRecord {
   final String witnesses;
   final String evidenceRefs;
   final ComplaintStatus status;
+  final String advisorReply;
+  final DateTime? advisorRepliedAt;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -46,6 +48,8 @@ class ComplaintRecord {
     required this.witnesses,
     required this.evidenceRefs,
     required this.status,
+    this.advisorReply = '',
+    this.advisorRepliedAt,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -62,6 +66,9 @@ class ComplaintRecord {
     'witnesses': witnesses,
     'evidenceRefs': evidenceRefs,
     'status': status.name,
+    'advisorReply': advisorReply,
+    if (advisorRepliedAt != null)
+      'advisorRepliedAt': Timestamp.fromDate(advisorRepliedAt!),
     'createdAt': Timestamp.fromDate(createdAt),
     'updatedAt': Timestamp.fromDate(updatedAt),
   };
@@ -87,6 +94,8 @@ class ComplaintRecord {
         (status) => status.name == statusName,
         orElse: () => ComplaintStatus.submitted,
       ),
+      advisorReply: data['advisorReply'] as String? ?? '',
+      advisorRepliedAt: (data['advisorRepliedAt'] as Timestamp?)?.toDate(),
       createdAt: (data['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       updatedAt: (data['updatedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
     );

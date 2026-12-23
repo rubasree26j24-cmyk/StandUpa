@@ -5,6 +5,7 @@ import '../../providers/app_state.dart';
 import '../../widgets/module_card.dart';
 import 'checklist_screen.dart';
 import 'incident_list_screen.dart';
+import 'my_complaints_screen.dart';
 import 'reporting_guide_screen.dart';
 import 'submit_complaint_screen.dart';
 
@@ -48,6 +49,16 @@ class PrepareHubScreen extends StatelessWidget {
                   MaterialPageRoute(
                     builder: (_) => SubmitComplaintScreen(appState: appState),
                   ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              ModuleCard(
+                title: 'My Complaints & Replies',
+                subtitle: 'Track complaint status and read replies from your Class Advisor.',
+                icon: Icons.markunread_mailbox_rounded,
+                color: AppTheme.primaryPurple,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const MyComplaintsScreen()),
                 ),
               ),
               const SizedBox(height: 12),

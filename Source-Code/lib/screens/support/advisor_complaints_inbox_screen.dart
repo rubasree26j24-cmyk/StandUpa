@@ -127,6 +127,95 @@ class _AdvisorComplaintsInboxScreenState
     }
   }
 
+  Future<void> _replyToComplaint(
+    ComplaintRecord complaint,
+    ComplaintService service,
+  ) async {
+    final replyController = TextEditingController(text: complaint.advisorReply);
+    final reply = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Reply to Student'),
+        content: TextField(
+          controller: replyController,
+          autofocus: true,
+          minLines: 3,
+          maxLines: 6,
+          decoration: const InputDecoration(
+            labelText: 'Advisor reply',
+            hintText: 'Write a supportive response or next steps.',
+            alignLabelWithHint: true,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.of(dialogContext).pop(replyController.text.trim()),
+            child: const Text('Send Reply'),
+          ),
+        ],
+      ),
+    );
+    replyController.dispose();
+    if (reply == null || reply.isEmpty) return;
+
+    try {
+      await service.replyToComplaint(complaintId: complaint.id, reply: reply);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Reply sent to the student.')),
+        );
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Could not send reply: $error')));
+      }
+    }
+  }
+
+  Future<void> _deleteComplaint(ComplaintRecord complaint) async {
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Delete Complaint?'),
+        content: const Text(
+          'This permanently deletes the complaint and its reply. This cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (shouldDelete != true) return;
+
+    try {
+      await ComplaintService().deleteComplaint(complaint.id);
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Complaint deleted.')));
+      }
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not delete complaint: $error')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final firebaseUser = FirebaseAuth.instance.currentUser;
@@ -239,6 +328,15 @@ class _AdvisorComplaintsInboxScreenState
                           Text('Location: ${complaint.location}'),
                           const SizedBox(height: 8),
                           Text(complaint.description),
+                          if (complaint.advisorReply.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            Text(
+                              'Previous reply: ${complaint.advisorReply}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
                           if (complaint.witnesses.isNotEmpty) ...[
                             const SizedBox(height: 8),
                             Text('Witnesses: ${complaint.witnesses}'),
@@ -268,6 +366,28 @@ class _AdvisorComplaintsInboxScreenState
                                 status: status,
                               );
                             },
+                          ),
+                          const SizedBox(height: 12),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 8,
+                            children: [
+                              FilledButton.icon(
+                                onPressed: () =>
+                                    _replyToComplaint(complaint, service),
+                                icon: const Icon(Icons.reply_rounded),
+                                label: Text(
+                                  complaint.advisorReply.isEmpty
+                                      ? 'Reply to Student'
+                                      : 'Edit Reply',
+                                ),
+                              ),
+                              OutlinedButton.icon(
+                                onPressed: () => _deleteComplaint(complaint),
+                                icon: const Icon(Icons.delete_outline_rounded),
+                                label: const Text('Delete Complaint'),
+                              ),
+                            ],
                           ),
                         ],
                       ),

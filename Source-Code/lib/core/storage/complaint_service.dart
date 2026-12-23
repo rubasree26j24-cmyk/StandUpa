@@ -85,4 +85,27 @@ class ComplaintService {
       'updatedAt': Timestamp.now(),
     });
   }
+
+  Future<void> replyToComplaint({
+    required String complaintId,
+    required String reply,
+  }) async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      throw StateError('A signed-in advisor account is required.');
+    }
+    await _complaints.doc(complaintId).update({
+      'advisorReply': reply.trim(),
+      'advisorRepliedAt': Timestamp.now(),
+      'updatedAt': Timestamp.now(),
+    });
+  }
+
+  Future<void> deleteComplaint(String complaintId) async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      throw StateError('A signed-in advisor account is required.');
+    }
+    await _complaints.doc(complaintId).delete();
+  }
 }
